@@ -1,0 +1,44 @@
+<header class="header">
+    <div class="header-top">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <a href="{{ store_url }}" class="logo">
+                        {% if store.logo_url %}
+                            <img src="{{ store.logo_url }}" alt="{{ store.name }}" class="logo-img">
+                        {% else %}
+                            <span class="logo-text">{{ store.name }}</span>
+                        {% endif %}
+                    </a>
+                </div>
+                
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li><a href="{{ store_url }}" class="nav-link">الرئيسية</a></li>
+                        {% for category in categories %}
+                            <li>
+                                <a href="{{ category.url }}" class="nav-link">{{ category.name }}</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <form action="{{ store_url }}/search" method="get" class="search-form">
+                            <input type="text" name="q" placeholder="ابحث عن منتج..." class="search-input">
+                            <button type="submit" class="search-btn">
+                                <i class="icon-search"></i>
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <a href="{{ cart_url }}" class="cart-link">
+                        <i class="icon-cart"></i>
+                        <span class="cart-count">{{ cart.items_count }}</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

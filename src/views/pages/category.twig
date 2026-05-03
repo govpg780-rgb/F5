@@ -1,0 +1,103 @@
+{% extends 'layouts/master.twig' %}
+
+{% block title %}{{ category.name }} - {{ store.name }}{% endblock %}
+
+{% block content %}
+<div class="category-page">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{{ store_url }}">الرئيسية</a>
+            <span>/</span>
+            <span>{{ category.name }}</span>
+        </div>
+        
+        <div class="category-header">
+            <h1 class="category-title">{{ category.name }}</h1>
+            {% if category.description %}
+                <p class="category-description">{{ category.description }}</p>
+            {% endif %}
+        </div>
+        
+        <div class="category-content">
+            <aside class="category-sidebar">
+                <div class="filter-group">
+                    <h3 class="filter-title">تصفية</h3>
+                    
+                    <div class="filter-item">
+                        <h4>السعر</h4>
+                        <input type="range" name="price_min" min="0" max="10000" class="price-filter">
+                        <span class="price-display">0 - 10000</span>
+                    </div>
+                    
+                    {% if category.filters %}
+                        {% for filter in category.filters %}
+                            <div class="filter-item">
+                                <h4>{{ filter.name }}</h4>
+                                <ul class="filter-options">
+                                    {% for option in filter.options %}
+                                        <li>
+                                            <label>
+                                                <input type="checkbox" name="{{ filter.key }}" value="{{ option.value }}">
+                                                {{ option.label }}
+                                            </label>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                    
+                    <button class="btn btn-primary btn-small">تطبيق الفلاتر</button>
+                </div>
+            </aside>
+            
+            <main class="category-products">
+                <div class="products-toolbar">
+                    <span class="products-count">{{ products|length }} منتج</span>
+                    
+                    <div class="sort-options">
+                        <label for="sort">ترتيب:</label>
+                        <select id="sort" name="sort" class="sort-select">
+                            <option value="newest">الأحدث</option>
+                            <option value="price_low">السعر: الأقل أولاً</option>
+                            <option value="price_high">السعر: الأعلى أولاً</option>
+                            <option value="popular">الأكثر مبيعاً</option>
+                            <option value="rating">الأعلى تقييماً</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="products-grid">
+                    {% for product in products %}
+                        <div class="product-card-wrapper">
+                            {% include 'components/product-card.twig' %}
+                        </div>
+                    {% else %}
+                        <p class="no-products">لا توجد منتجات في هذا التصنيف</p>
+                    {% endfor %}
+                </div>
+                
+                {% if products_pagination %}
+                    <div class="pagination">
+                        {% if products_pagination.prev %}
+                            <a href="{{ products_pagination.prev }}" class="pagination-link">السابق</a>
+                        {% endif %}
+                        
+                        {% for page in products_pagination.pages %}
+                            {% if page.current %}
+                                <span class="pagination-current">{{ page.number }}</span>
+                            {% else %}
+                                <a href="{{ page.url }}" class="pagination-link">{{ page.number }}</a>
+                            {% endif %}
+                        {% endfor %}
+                        
+                        {% if products_pagination.next %}
+                            <a href="{{ products_pagination.next }}" class="pagination-link">التالي</a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </main>
+        </div>
+    </div>
+</div>
+{% endblock %}

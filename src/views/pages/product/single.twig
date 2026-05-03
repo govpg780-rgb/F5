@@ -1,0 +1,120 @@
+{% extends 'layouts/master.twig' %}
+
+{% block title %}{{ product.name }} - {{ store.name }}{% endblock %}
+
+{% block description %}{{ product.description }}{% endblock %}
+
+{% block content %}
+<div class="product-detail">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{{ store_url }}">الرئيسية</a>
+            <span>/</span>
+            {% if product.category %}
+                <a href="{{ product.category.url }}">{{ product.category.name }}</a>
+                <span>/</span>
+            {% endif %}
+            <span>{{ product.name }}</span>
+        </div>
+        
+        <div class="product-layout">
+            <div class="product-gallery">
+                {% if product.image %}
+                    <div class="main-image">
+                        <img src="{{ product.image }}" alt="{{ product.name }}" class="product-main-img">
+                    </div>
+                {% endif %}
+                
+                {% if product.images %}
+                    <div class="thumbnail-images">
+                        {% for image in product.images %}
+                            <img src="{{ image }}" alt="{{ product.name }}" class="thumbnail" data-full="{{ image }}">
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="product-details">
+                <h1 class="product-title">{{ product.name }}</h1>
+                
+                <div class="product-meta">
+                    {% if product.rating %}
+                        <div class="rating">
+                            <span class="stars">
+                                {% for i in range(1, 6) %}
+                                    {% if i <= product.rating %}
+                                        <i class="icon-star-filled"></i>
+                                    {% else %}
+                                        <i class="icon-star-empty"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </span>
+                            <span class="review-count">({{ product.reviews_count }} تقييم)</span>
+                        </div>
+                    {% endif %}
+                    <span class="product-sku">SKU: {{ product.sku }}</span>
+                </div>
+                
+                <div class="product-price-section">
+                    {% if product.on_sale %}
+                        <span class="original-price">{{ product.original_price }}</span>
+                    {% endif %}
+                    <span class="current-price">{{ product.price }}</span>
+                    {% if product.discount %}
+                        <span class="discount">وفر {{ product.discount }}%</span>
+                    {% endif %}
+                </div>
+                
+                <div class="product-description">
+                    {{ product.description }}
+                </div>
+                
+                <form method="post" action="{{ product.add_to_cart_url }}" class="add-to-cart-form">
+                    {% if product.has_variants %}
+                        <div class="form-group">
+                            <label>اختر النسخة:</label>
+                            <select name="variant" class="form-control" required>
+                                <option value="">-- اختر --</option>
+                                {% for variant in product.variants %}
+                                    <option value="{{ variant.id }}">{{ variant.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    {% endif %}
+                    
+                    <div class="form-group">
+                        <label>الكمية:</label>
+                        <input type="number" name="quantity" value="1" min="1" class="form-control quantity-input">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-large">إضافة إلى السلة</button>
+                </form>
+                
+                <div class="product-features">
+                    <h3>المميزات:</h3>
+                    <ul>
+                        {% if product.features %}
+                            {% for feature in product.features %}
+                                <li>{{ feature }}</li>
+                            {% endfor %}
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="related-products">
+    <div class="container">
+        <h2 class="section-title">منتجات ذات صلة</h2>
+        <div class="products-grid">
+            {% for related in product.related %}
+                <div class="product-card-wrapper">
+                    {% include 'components/product-card.twig' with { 'product': related } %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

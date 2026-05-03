@@ -1,0 +1,63 @@
+{% extends 'layouts/master.twig' %}
+
+{% block title %}{{ store.name }} - متجر منتجات رقمية{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">منتجات رقمية عالية الجودة</h1>
+            <p class="hero-subtitle">اكتشف أفضل الخدمات والمنتجات الرقمية</p>
+            <a href="{{ store_url }}/products" class="btn btn-primary">تصفح المنتجات</a>
+        </div>
+    </div>
+</section>
+
+<section class="featured-products">
+    <div class="container">
+        <h2 class="section-title">المنتجات المميزة</h2>
+        
+        <div class="products-grid">
+            {% for product in featured_products %}
+                <div class="product-card-wrapper">
+                    {% include 'components/product-card.twig' %}
+                </div>
+            {% else %}
+                <p class="no-products">لا توجد منتجات حالياً</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="categories">
+    <div class="container">
+        <h2 class="section-title">التصنيفات</h2>
+        
+        <div class="categories-grid">
+            {% for category in categories %}
+                <a href="{{ category.url }}" class="category-card">
+                    {% if category.image %}
+                        <img src="{{ category.image }}" alt="{{ category.name }}" class="category-image">
+                    {% endif %}
+                    <h3 class="category-name">{{ category.name }}</h3>
+                    <span class="category-count">{{ category.products_count }} منتج</span>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="latest-products">
+    <div class="container">
+        <h2 class="section-title">أحدث المنتجات</h2>
+        
+        <div class="products-grid">
+            {% for product in products %}
+                <div class="product-card-wrapper">
+                    {% include 'components/product-card.twig' %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

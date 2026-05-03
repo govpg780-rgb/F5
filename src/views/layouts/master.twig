@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ direction }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{% block title %}{{ store.name }}{% endblock %}</title>
+    <meta name="description" content="{% block description %}{{ store.description }}{% endblock %}">
+    <meta property="og:title" content="{% block og:title %}{{ store.name }}{% endblock %}">
+    <meta property="og:description" content="{% block og:description %}{{ store.description }}{% endblock %}">
+    <meta property="og:image" content="{{ store.logo_url }}">
+    <link rel="canonical" href="{{ current_url }}">
+    <link rel="shortcut icon" href="{{ store.logo_url }}" type="image/x-icon">
+    
+    {% hook 'head:start' %}
+    
+    <link rel="stylesheet" href="{{ 'css/style.css'|asset_path }}">
+    <link rel="stylesheet" href="{{ 'css/responsive.css'|asset_path }}">
+    
+    {% hook 'head:end' %}
+</head>
+<body>
+    {% hook 'body:start' %}
+    
+    {% include 'components/header.twig' %}
+    
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+    
+    {% include 'components/footer.twig' %}
+    
+    <script src="{{ 'js/main.js'|asset_path }}"></script>
+    
+    {% hook 'body:end' %}
+</body>
+</html>

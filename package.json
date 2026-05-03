@@ -1,0 +1,28 @@
+{
+  "name": "salla-digital-theme",
+  "version": "1.0.0",
+  "description": "ثيم احترافي لمنصة سلة مخصص لمتاجر المنتجات الرقمية",
+  "main": "theme.json",
+  "scripts": {
+    "build": "zip -r salla-digital-theme.zip src/ theme.json README.md LICENSE -x '*.DS_Store'",
+    "dev": "echo 'Development mode - use theme locally'",
+    "test": "echo 'Tests would run here'"
+  },
+  "keywords": [
+    "salla",
+    "theme",
+    "digital-products",
+    "dark-theme",
+    "ecommerce"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/salla-digital-theme.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/salla-digital-theme/issues"
+  },
+  "homepage": "https://github.com/yourusername/salla-digital-theme#readme"
+}

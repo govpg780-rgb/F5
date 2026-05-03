@@ -1,0 +1,58 @@
+<div class="product-card">
+    <div class="product-image">
+        <a href="{{ product.url }}" class="product-link">
+            {% if product.image %}
+                <img src="{{ product.image }}" alt="{{ product.name }}" class="product-img">
+            {% else %}
+                <div class="product-placeholder">{{ product.name }}</div>
+            {% endif %}
+        </a>
+        {% if product.discount %}
+            <span class="discount-badge">{{ product.discount }}%</span>
+        {% endif %}
+    </div>
+    
+    <div class="product-info">
+        <h3 class="product-name">
+            <a href="{{ product.url }}">{{ product.name }}</a>
+        </h3>
+        
+        <p class="product-description">{{ product.description[:100] }}...</p>
+        
+        <div class="product-rating">
+            {% if product.rating %}
+                <span class="rating-stars">
+                    {% for i in range(1, 6) %}
+                        {% if i <= product.rating %}
+                            <i class="icon-star-filled"></i>
+                        {% else %}
+                            <i class="icon-star-empty"></i>
+                        {% endif %}
+                    {% endfor %}
+                </span>
+                <span class="rating-count">({{ product.reviews_count }})</span>
+            {% endif %}
+        </div>
+        
+        <div class="product-price">
+            {% if product.on_sale %}
+                <span class="price-original">{{ product.original_price }}</span>
+            {% endif %}
+            <span class="price-current">{{ product.price }}</span>
+        </div>
+        
+        <form method="post" action="{{ product.add_to_cart_url }}" class="product-actions">
+            {% if product.has_variants %}
+                <select name="variant" class="variant-select">
+                    <option value="">اختر نسخة</option>
+                    {% for variant in product.variants %}
+                        <option value="{{ variant.id }}">{{ variant.name }}</option>
+                    {% endfor %}
+                </select>
+            {% endif %}
+            
+            <input type="number" name="quantity" value="1" min="1" class="quantity-input">
+            <button type="submit" class="btn-add-to-cart">إضافة للسلة</button>
+        </form>
+    </div>
+</div>

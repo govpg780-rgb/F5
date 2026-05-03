@@ -1,0 +1,190 @@
+{
+  "name": "Salla Digital Dark Theme",
+  "description": "ثيم احترافي ومتقدم لمتاجر المنتجات الرقمية مع تصميم داكن وأنيق وأداء عالي",
+  "version": "1.0.0",
+  "author": "Your Name",
+  "license": "MIT",
+  "homepage": "https://github.com/yourusername/salla-digital-theme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/salla-digital-theme.git"
+  },
+  "keywords": [
+    "salla",
+    "theme",
+    "digital-products",
+    "dark-theme",
+    "responsive",
+    "ecommerce"
+  ],
+  "salla": {
+    "support_locales": ["ar", "en"],
+    "compatible_api_version": "2.0"
+  },
+  "settingsSchema": {
+    "colors": {
+      "type": "group",
+      "label": "الألوان",
+      "fields": {
+        "primary_color": {
+          "type": "color",
+          "label": "اللون الأساسي",
+          "default": "#D4AF37"
+        },
+        "secondary_color": {
+          "type": "color",
+          "label": "اللون الثانوي",
+          "default": "#1a1a1a"
+        },
+        "text_color": {
+          "type": "color",
+          "label": "لون النص",
+          "default": "#333333"
+        },
+        "background_color": {
+          "type": "color",
+          "label": "لون الخلفية",
+          "default": "#ffffff"
+        }
+      }
+    },
+    "header": {
+      "type": "group",
+      "label": "رأس الصفحة",
+      "fields": {
+        "logo": {
+          "type": "image",
+          "label": "اللوجو",
+          "hint": "أفضل حجم: 200×50px"
+        },
+        "banner": {
+          "type": "image",
+          "label": "صورة البانر",
+          "hint": "أفضل حجم: 1920×400px"
+        },
+        "show_search": {
+          "type": "switch",
+          "label": "إظهار شريط البحث",
+          "default": true
+        }
+      }
+    },
+    "homepage": {
+      "type": "group",
+      "label": "الصفحة الرئيسية",
+      "fields": {
+        "hero_title": {
+          "type": "text",
+          "label": "عنوان البطل",
+          "default": "منتجات رقمية عالية الجودة"
+        },
+        "hero_subtitle": {
+          "type": "text",
+          "label": "وصف البطل",
+          "default": "اكتشف أفضل الخدمات والمنتجات الرقمية"
+        },
+        "show_featured_section": {
+          "type": "switch",
+          "label": "إظهار قسم المنتجات المميزة",
+          "default": true
+        },
+        "featured_products_count": {
+          "type": "number",
+          "label": "عدد المنتجات المميزة",
+          "default": 8,
+          "min": 1,
+          "max": 20
+        },
+        "show_categories": {
+          "type": "switch",
+          "label": "إظهار التصنيفات",
+          "default": true
+        },
+        "show_latest_products": {
+          "type": "switch",
+          "label": "إظهار أحدث المنتجات",
+          "default": true
+        },
+        "latest_products_count": {
+          "type": "number",
+          "label": "عدد أحدث المنتجات",
+          "default": 12,
+          "min": 1,
+          "max": 50
+        }
+      }
+    },
+    "products": {
+      "type": "group",
+      "label": "المنتجات",
+      "fields": {
+        "products_per_page": {
+          "type": "number",
+          "label": "عدد المنتجات لكل صفحة",
+          "default": 12,
+          "min": 6,
+          "max": 50
+        },
+        "show_product_rating": {
+          "type": "switch",
+          "label": "إظهار التقييمات",
+          "default": true
+        },
+        "show_product_reviews": {
+          "type": "switch",
+          "label": "إظهار عدد المراجعات",
+          "default": true
+        },
+        "show_related_products": {
+          "type": "switch",
+          "label": "إظهار المنتجات ذات الصلة",
+          "default": true
+        },
+        "related_products_count": {
+          "type": "number",
+          "label": "عدد المنتجات ذات الصلة",
+          "default": 4,
+          "min": 1,
+          "max": 12
+        }
+      }
+    },
+    "footer": {
+      "type": "group",
+      "label": "تذييل الصفحة",
+      "fields": {
+        "footer_text": {
+          "type": "textarea",
+          "label": "نص التذييل",
+          "hint": "سيظهر في أسفل الصفحة"
+        },
+        "show_social_links": {
+          "type": "switch",
+          "label": "إظهار روابط التواصل الاجتماعي",
+          "default": true
+        },
+        "show_footer_links": {
+          "type": "switch",
+          "label": "إظهار روابط التذييل",
+          "default": true
+        }
+      }
+    },
+    "performance": {
+      "type": "group",
+      "label": "الأداء",
+      "fields": {
+        "enable_lazy_load": {
+          "type": "switch",
+          "label": "تفعيل التحميل الكسول للصور",
+          "default": true
+        },
+        "compress_images": {
+          "type": "switch",
+          "label": "ضغط الصور",
+          "default": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{% extends 'layouts/master.twig' %}
+
+{% block title %}سلة الشراء - {{ store.name }}{% endblock %}
+
+{% block content %}
+<div class="cart-page">
+    <div class="container">
+        <h1 class="page-title">سلة الشراء</h1>
+        
+        {% if cart.items|length > 0 %}
+            <div class="cart-layout">
+                <div class="cart-items">
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th>المنتج</th>
+                                <th>السعر</th>
+                                <th>الكمية</th>
+                                <th>الإجمالي</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in cart.items %}
+                                <tr class="cart-item">
+                                    <td class="item-product">
+                                        {% if item.image %}
+                                            <img src="{{ item.image }}" alt="{{ item.name }}" class="item-image">
+                                        {% endif %}
+                                        <div>
+                                            <h3>{{ item.name }}</h3>
+                                            {% if item.variant %}
+                                                <p class="item-variant">{{ item.variant }}</p>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                    <td class="item-price">{{ item.price }}</td>
+                                    <td class="item-quantity">
+                                        <form method="post" action="{{ item.update_url }}" class="quantity-form">
+                                            <input type="number" name="quantity" value="{{ item.quantity }}" min="1" class="quantity-input">
+                                            <button type="submit" class="update-btn">تحديث</button>
+                                        </form>
+                                    </td>
+                                    <td class="item-total">{{ item.total }}</td>
+                                    <td class="item-actions">
+                                        <form method="post" action="{{ item.remove_url }}" class="remove-form">
+                                            <button type="submit" class="remove-btn">إزالة</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <aside class="cart-summary">
+                    <div class="summary-box">
+                        <h2 class="summary-title">ملخص الطلب</h2>
+                        
+                        <div class="summary-row">
+                            <span>المجموع الفرعي:</span>
+                            <span>{{ cart.subtotal }}</span>
+                        </div>
+                        
+                        {% if cart.discount %}
+                            <div class="summary-row discount">
+                                <span>الخصم:</span>
+                                <span>-{{ cart.discount }}</span>
+                            </div>
+                        {% endif %}
+                        
+                        {% if cart.shipping %}
+                            <div class="summary-row">
+                                <span>الشحن:</span>
+                                <span>{{ cart.shipping }}</span>
+                            </div>
+                        {% endif %}
+                        
+                        {% if cart.tax %}
+                            <div class="summary-row">
+                                <span>الضريبة:</span>
+                                <span>{{ cart.tax }}</span>
+                            </div>
+                        {% endif %}
+                        
+                        <div class="summary-row total">
+                            <span>الإجمالي:</span>
+                            <span>{{ cart.total }}</span>
+                        </div>
+                        
+                        {% if cart.coupon_code %}
+                            <div class="coupon-info">
+                                <p>كود الخصم: <strong>{{ cart.coupon_code }}</strong></p>
+                                <form method="post" action="{{ cart.remove_coupon_url }}">
+                                    <button type="submit" class="btn-small">إزالة</button>
+                                </form>
+                            </div>
+                        {% else %}
+                            <div class="coupon-form">
+                                <form method="post" action="{{ cart.apply_coupon_url }}">
+                                    <input type="text" name="coupon" placeholder="أدخل كود خصم" class="coupon-input">
+                                    <button type="submit" class="btn-small">تطبيق</button>
+                                </form>
+                            </div>
+                        {% endif %}
+                        
+                        <a href="{{ checkout_url }}" class="btn btn-primary btn-large btn-block">الدفع</a>
+                        <a href="{{ store_url }}" class="btn btn-secondary btn-large btn-block">متابعة التسوق</a>
+                    </div>
+                </aside>
+            </div>
+        {% else %}
+            <div class="empty-cart">
+                <div class="empty-icon">🛒</div>
+                <h2>سلتك فارغة</h2>
+                <p>لم تضف أي منتجات بعد</p>
+                <a href="{{ store_url }}" class="btn btn-primary">ابدأ التسوق</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
